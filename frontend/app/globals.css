@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+/* Светлая палитра Forma. Названия отражают назначение цвета в интерфейсе. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #21232e;
+  --sidebar: #f8f9fc;
+  --card: #ffffff;
+  --muted: #f5f6fa;
+  --muted-foreground: #686e80;
+  --border: #e4e6ed;
+  --input: #dadee7;
+
+  /* Основное действие, выбранный пункт меню, фокус и ошибки. */
+  --primary: #5c50d6;
+  --primary-hover: #4f42c4;
+  --primary-foreground: #ffffff;
+  --accent: #ecebfd;
+  --accent-foreground: #5146c7;
+  --ring: #786ee4;
+  --destructive: #c33749;
+
+  /* Цвета индикаторов. Подписи статусов остаются основным цветом текста. */
+  --status-todo: #8991a5;
+  --status-in-progress: #d18a12;
+  --status-in-review: #8060d7;
+  --status-done: #1b9970;
 }
 
+/* Связываем переменные с классами Tailwind, например bg-card и text-foreground. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --color-status-todo: var(--status-todo);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-in-review: var(--status-in-review);
+  --color-status-done: var(--status-done);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* Размер текста задаём на body, чтобы сохранить стандартную шкалу rem. */
+  body {
+    @apply bg-background font-sans text-sm text-foreground;
+    line-height: 1.5;
+    letter-spacing: -0.012em;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }

@@ -1,41 +1,97 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
+# Зависимости и локальные кеши пакетных менеджеров. Lock-файлы храним в Git.
+node_modules/
+/.npm/
+/.pnpm-store/
 /.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+/.pnp.*
+/.yarn/*
+!/.yarn/patches/
+!/.yarn/plugins/
+!/.yarn/releases/
+!/.yarn/versions/
 
-# testing
-/coverage
-
-# next.js
+# Next.js, TypeScript и результаты сборки
 /.next/
 /out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+/build/
+/dist/
+/next-env.d.ts
 *.tsbuildinfo
-next-env.d.ts
+/storybook-static/
+
+# Кеши инструментов
+/.cache/
+/.turbo/
+/.swc/
+/.eslintcache
+/.prettier-cache
+/.stylelintcache
+
+# Переменные окружения. В шаблонах допустимы только примеры без секретов.
+.env*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+/.envrc
+/.direnv/
+
+# Локальные ключи и сертификаты
+/certificates/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Локальные данные трекера. Исходные фикстуры и код хранилища остаются в Git.
+/.local/
+/server/mocks/storage/*.local.json
+
+# Тесты, покрытие, отчёты и состояние авторизации Playwright
+/coverage/
+/.nyc_output/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
+
+# Логи, временные файлы и профили Node.js
+/logs/
+/tmp/
+/temp/
+*.log
+*.log.[0-9]*
+*.log.gz
+*.pid
+*.pid.lock
+*.tsbuildinfo.tmp
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+/report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Локальное состояние сервисов деплоя
+/.vercel/
+/.netlify/
+/.wrangler/
+
+# IDE и локальная история. Рекомендации расширений VS Code можно коммитить.
+/.idea/
+/.vscode/*
+!/.vscode/extensions.json
+/.history/
+*.swp
+*.swo
+*~
+
+# macOS и Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

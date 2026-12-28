@@ -24,12 +24,20 @@ const eslintConfig = defineConfig([
             {
               target: "./shared",
               from: ["./app", "./modules", "./server"],
-              message: "Keep shared utilities and UI independent of the product.",
+              message:
+                "Keep shared utilities and UI independent of the product.",
             },
             {
               target: "./server",
-              from: ["./app", "./modules", "./shared/ui", "./shared/hooks"],
-              message: "Keep server infrastructure independent of modules and UI.",
+              from: [
+                "./app",
+                "./modules",
+                "./shared/components",
+                "./shared/ui",
+                "./shared/hooks",
+              ],
+              message:
+                "Keep server infrastructure independent of modules and UI.",
             },
             {
               target: "./modules",
@@ -39,18 +47,24 @@ const eslintConfig = defineConfig([
             {
               target: "./app",
               from: "./server/mocks",
-              message: "Read mocks through the owning module's server operations.",
+              message:
+                "Read mocks through the owning module's server operations.",
             },
           ],
         },
       ],
     },
   },
+  // Next.js уже исключает .next, out, build и next-env.d.ts.
   globalIgnores([
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
+    "dist/**",
+    "coverage/**",
+    "storybook-static/**",
+    "playwright-report/**",
+    "test-results/**",
+    "blob-report/**",
+    "playwright/.auth/**",
+    ".local/**",
   ]),
 ]);
 
